@@ -1,0 +1,10 @@
+{
+  "name": "quizmaster-pro",
+  "version": "1.0.0",
+  "description": "QuizMaster Pro - Full Stack Quiz Application",
+  "private": true,
+  "dependencies": {
+    "mongodb": "^6.3.0",
+    "bcryptjs": "^2.4.3"
+  }
+}

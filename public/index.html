@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster Pro</title>
+    <meta name="description" content="QuizMaster Pro - Test your knowledge across 15 subjects with timed quizzes, track progress, and compete on the leaderboard.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Auth Screen -->
+    <div id="authScreen" class="screen active">
+        <div class="card auth-card">
+            <div class="logo">
+                <div class="icon">🎯</div>
+                <h1>QuizMaster Pro</h1>
+                <p class="tagline">Test. Track. Triumph.</p>
+            </div>
+            <form id="authForm">
+                <div class="input-field">
+                    <input type="text" id="username" required minlength="3">
+                    <label>Username</label>
+                </div>
+                <div class="input-field">
+                    <input type="password" id="password" required minlength="4">
+                    <label>Password</label>
+                </div>
+                <div id="authError" class="error-msg"></div>
+                <button type="submit" id="loginBtn" class="btn-primary">
+                    <span id="btnText">Login</span>
+                    <span id="btnSpinner" class="spinner" style="display:none;"></span>
+                </button>
+            </form>
+            <p class="toggle" id="toggleLink">Don't have account? <span>Sign Up</span></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen" class="screen">
+        <div class="card dashboard">
+            <div class="topbar">
+                <h2 id="welcomeUser">Welcome!</h2>
+                <div class="topbar-actions">
+                    <button class="btn-nav" onclick="showMyDashboard()">📊 My Stats</button>
+                    <button class="btn-nav" onclick="showLeaderboard()">🏆 Leaderboard</button>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+            <div class="subjects" id="subjects"></div>
+        </div>
+    </div>
+
+    <!-- Personal Dashboard Screen -->
+    <div id="myDashboardScreen" class="screen">
+        <div class="card dashboard">
+            <div class="topbar">
+                <button class="btn-back" onclick="showDashboard()">← Back</button>
+                <h2>📊 My Dashboard</h2>
+                <span></span>
+            </div>
+            <div id="dashboardLoading" class="loading-container">
+                <div class="loading-spinner"></div>
+                <p>Loading your stats...</p>
+            </div>
+            <div id="dashboardContent" style="display:none;">
+                <div class="stats-grid" id="statsGrid"></div>
+                <div class="section">
+                    <h3 class="section-title">📈 Subject Performance</h3>
+                    <div id="subjectBars" class="subject-bars"></div>
+                </div>
+                <div class="section">
+                    <h3 class="section-title">🕒 Recent Quizzes</h3>
+                    <div class="table-wrapper">
+                        <table class="quiz-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Module</th>
+                                    <th>Score</th>
+                                    <th>Grade</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentQuizzes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div id="dashboardEmpty" class="empty-state" style="display:none;">
+                <div class="empty-icon">📝</div>
+                <h3>No quizzes yet!</h3>
+                <p>Take your first quiz to see your stats here.</p>
+                <button class="btn-primary" onclick="showDashboard()">Start a Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboardScreen" class="screen">
+        <div class="card dashboard">
+            <div class="topbar">
+                <button class="btn-back" onclick="showDashboard()">← Back</button>
+                <h2>🏆 Leaderboard</h2>
+                <span></span>
+            </div>
+            <div id="leaderboardLoading" class="loading-container">
+                <div class="loading-spinner"></div>
+                <p>Loading rankings...</p>
+            </div>
+            <div id="leaderboardContent" style="display:none;">
+                <div class="section">
+                    <h3 class="section-title">🥇 Top Scorers</h3>
+                    <div class="table-wrapper">
+                        <table class="quiz-table leaderboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Player</th>
+                                    <th>Avg Score</th>
+                                    <th>Best</th>
+                                    <th>Quizzes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overallLeaderboard"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="section">
+                    <h3 class="section-title">📊 Subject Champions</h3>
+                    <div class="subject-tabs" id="subjectTabs"></div>
+                    <div class="table-wrapper">
+                        <table class="quiz-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Player</th>
+                                    <th>Avg Score</th>
+                                    <th>Best</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subjectLeaderboard"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="section">
+                    <h3 class="section-title">⚡ Recent Activity</h3>
+                    <div id="recentActivity" class="activity-feed"></div>
+                </div>
+            </div>
+            <div id="leaderboardEmpty" class="empty-state" style="display:none;">
+                <div class="empty-icon">🏆</div>
+                <h3>No scores yet!</h3>
+                <p>Be the first to take a quiz and claim the top spot.</p>
+                <button class="btn-primary" onclick="showDashboard()">Start a Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modules Screen -->
+    <div id="modulesScreen" class="screen">
+        <div class="card">
+            <div class="topbar">
+                <button class="btn-back" onclick="showDashboard()">← Back</button>
+                <h2 id="moduleTitle"></h2>
+                <span></span>
+            </div>
+            <div class="modules" id="modules"></div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+        <div class="card quiz">
+            <div class="quiz-header">
+                <div>
+                    <h3 id="quizTitle"></h3>
+                    <div id="timer" class="timer">08</div>
+                </div>
+                <div class="progress">
+                    <div id="progressBar"></div>
+                </div>
+            </div>
+            <div class="question-number" id="questionNumber"></div>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+        </div>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="resultScreen" class="screen">
+        <div class="card result">
+            <div class="grade" id="grade">A</div>
+            <h2>Quiz Completed!</h2>
+            <div class="stats">
+                <div class="stat">
+                    <span>User:</span>
+                    <strong id="resultUser">-</strong>
+                </div>
+                <div class="stat">
+                    <span>Subject:</span>
+                    <strong id="resultSubject">-</strong>
+                </div>
+                <div class="stat">
+                    <span>Module:</span>
+                    <strong id="resultModule">-</strong>
+                </div>
+                <div class="stat">
+                    <span>Score:</span>
+                    <strong id="resultScore">-</strong>
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="btn-primary" onclick="generateCertificate()">🎓 Certificate</button>
+                <button class="btn-secondary" onclick="showMyDashboard()">📊 My Stats</button>
+                <button class="btn-secondary" onclick="showDashboard()">📚 New Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
